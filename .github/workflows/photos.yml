@@ -19,6 +19,7 @@ jobs:
           grep -oE 'https://auctions\.c\.yimg\.jp/images\.auctions\.yahoo\.co\.jp/image/[^"\\? ]+\.jpg' page.html | sort -u | head -8 > urls.txt
           cat urls.txt
           n=0; while read u; do n=$((n+1)); curl -sL -A "Mozilla/5.0" "$u" -o photos/$n.jpg; done < urls.txt
+          cp page.html photos/page.html
           ls -la photos
           python3 - <<'PY'
           import re,html
